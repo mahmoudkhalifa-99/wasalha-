@@ -31,6 +31,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generate Android Project
+        run: bash setup_android.sh
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -57,8 +60,8 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Enable Windows
-        run: flutter config --enable-windows-desktop
+      - name: Generate Windows Project
+        run: flutter create --platforms=windows .
 
       - name: Install dependencies
         run: flutter pub get
